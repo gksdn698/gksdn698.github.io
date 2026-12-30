@@ -66,6 +66,7 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 .cards.rows a{grid-template-columns:minmax(0,1fr) auto;padding:1.1rem 1.4rem}
 .more{color:var(--blue);font-style:normal;font-weight:600}
 .qa dt{font-weight:600;font-size:1.15rem;color:var(--blue)}.qa dd{margin:.4rem 0 1.75rem;line-height:1.8}.qa dd:last-child{margin-bottom:0}
+#toc{display:none}.toc{list-style:none;border-top:2px solid var(--ink);margin-top:.75rem}.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.toc i{font-style:normal;font-weight:600;color:var(--blue)}
 .mm{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.6rem}
 .mm .more{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--blue);border-radius:.3rem;background:#fff;text-decoration:none}.mm .more:hover{background:var(--blue);color:#fff}
 
@@ -98,7 +99,7 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
  html{scroll-padding-top:4rem}
  .side{display:contents}.me{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 1.1rem;text-align:left;align-items:center;padding:1.5rem 1.25rem;background:var(--side);border:0}
  .me img{width:5.5rem;height:5.5rem;margin:0;grid-row:1/3}.me b{align-self:end}.me p{align-self:start}.btns{grid-column:1/3;justify-content:flex-start}.btns .pdf{flex:0 0 auto}
- .side h2,#plist{display:none}#menu{position:sticky;top:0;z-index:3;display:flex;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);padding:.4rem .75rem}#menu a{flex:none;min-height:2.75rem}
+ .side h2,#plist,#toc .more2,#toc h3,.toc i{display:none}#toc{display:block}#toc .two{grid-template-columns:minmax(0,1fr)}.toc{margin:0}#menu{position:sticky;top:0;z-index:3;display:flex;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);padding:.4rem .75rem}#menu a{flex:none;min-height:2.75rem}
  main{margin:0;padding:0 1.25rem 5rem}.s{max-width:46rem}.cover{padding-top:2.5rem}
  .g2,.g3,.w,.n{grid-template-columns:minmax(0,1fr)}.d{padding:2rem 1.5rem}}
 @media screen and (max-width:599px){
@@ -116,14 +117,15 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
  .s{padding:0;background:linear-gradient(90deg,var(--side) 20rem,#fff 0)}.d{padding:0 4rem 2.5rem}.grp:last-of-type .d:last-child{break-after:auto}
  .s>.c{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:0 6rem;padding:0 4rem 0 2.5rem;align-items:center;font-size:1.1rem}.s h2{font-size:1.9rem;margin:0}
  .pp{display:block;text-align:center}.pp img{width:12rem;height:12rem;border-radius:50%;object-fit:cover;object-position:50% 12%;margin:0 auto 1.25rem;border:.3rem solid #fff}.pp b{display:block;font-size:1.5rem}.pp a{display:block;font-size:1rem}.cover h1{font-size:3rem}.intro{font-size:1.3rem}
- .cards.rows a{grid-template-columns:minmax(0,1fr)}
+ .cards.rows a{grid-template-columns:minmax(0,1fr)}#toc{display:grid}#toc .c{font-size:1.05rem}.toc a{padding:.45rem 0}
  .d>.c{width:100%;font-size:1.05rem}.d h2{font-size:2rem}.d .shot,.d figure img{max-height:26rem;object-fit:cover;object-position:top}pre{overflow:hidden}
  .ft{display:flex;justify-content:space-between;position:absolute;left:4rem;right:4rem;bottom:1.4rem;color:var(--mut);font-size:.875rem}.s .ft{left:2.5rem}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<div class="side"><div class="me"><img src="photo.jpg" alt="박진우 증명사진"><b>박진우</b><p>인프라, 네트워크, 모니터링</p><div class="btns"><a href="https://github.com/gksdn698">GitHub</a><a href="mailto:gksdn698@naver.com">이메일</a><a class="pdf" href="parkjinwoo-portfolio.pdf" download>PDF 저장</a></div></div><nav id="menu" aria-label="목차"><a href="#intro">소개</a><a href="#projects">네트워크 프로젝트</a><a href="#trouble">장애 해결</a><a href="#growth">부족했던 점</a><a href="#others">다른 프로젝트</a><a href="#ai">AI 활용</a><a href="#profile">이력</a><a href="#skills">기술</a><a href="#faq">자주 묻는 질문</a></nav><h2>프로젝트 바로 보기</h2><nav id="plist" aria-label="프로젝트"><a href="#lab">회사 네트워크 구축</a><a href="#monitor">네트워크 모니터링</a><a href="#interview">AI 면접 리허설</a><a href="#library">도서관리 사이트</a></nav></div>
+<div class="side"><div class="me"><img src="photo.jpg" alt="박진우 증명사진"><b>박진우</b><p>인프라, 네트워크, 모니터링</p><div class="btns"><a href="https://github.com/gksdn698">GitHub</a><a href="mailto:gksdn698@naver.com">이메일</a><a class="pdf" href="parkjinwoo-portfolio.pdf" download>PDF 저장</a></div></div><h2>목차</h2><nav id="menu" aria-label="목차"><a href="#intro">소개</a><a href="#projects">네트워크 프로젝트</a><a href="#trouble">장애 해결</a><a href="#growth">부족했던 점</a><a href="#others">다른 프로젝트</a><a href="#ai">AI 활용</a><a href="#profile">이력</a><a href="#skills">기술과 협업 도구</a><a href="#faq">자주 묻는 질문</a></nav><h2>프로젝트 바로 보기</h2><nav id="plist" aria-label="프로젝트"><a href="#lab">회사 네트워크 구축</a><a href="#monitor">네트워크 모니터링</a><a href="#interview">AI 면접 리허설</a><a href="#library">도서관리 사이트</a></nav></div>
 <main>
 <section class="s cover" id="intro"><div class="c"><div class="pp"><img src="photo.jpg" alt=""><b>박진우</b><a href="mailto:gksdn698@naver.com">gksdn698@naver.com</a><a href="https://github.com/gksdn698">github.com/gksdn698</a></div><div class="b"><h1>네트워크에 강한<br> 신입 인프라 엔지니어 박진우입니다</h1><p class="intro">연결이 끊기면 어디까지 되는지부터 확인하고, 원인을 한 구간씩 좁혀 갑니다. 가상 회사 네트워크를 구축해 장애 세 건을 해결했고, 실제 인터넷 상태를 재는 모니터링으로 알림과 백업 복구까지 확인했습니다.</p></div></div><p class="ft"></p></section>
+<section class="s" id="toc"><div class="c"><h2>목차</h2><div class="b"><div class="two"><div><h3>본문</h3><ol class="toc"><li><a href="#projects"><span>네트워크 프로젝트</span><i></i></a></li><li><a href="#trouble"><span>장애 해결</span><i></i></a></li><li><a href="#growth"><span>부족했던 점</span><i></i></a></li><li><a href="#others"><span>다른 프로젝트</span><i></i></a></li><li><a href="#ai"><span>AI 활용</span><i></i></a></li><li><a href="#profile"><span>이력</span><i></i></a></li><li><a href="#skills"><span>기술과 협업 도구</span><i></i></a></li><li><a href="#faq"><span>자주 묻는 질문</span><i></i></a></li></ol></div><div class="more2"><h3>자세한 자료</h3><ol class="toc"><li><a href="#lab"><span>회사 네트워크 구축</span><i></i></a></li><li><a href="#monitor"><span>네트워크 모니터링</span><i></i></a></li><li><a href="#trouble1"><span>장애 1: IP를 고쳐도 통신이 안 됨</span><i></i></a></li><li><a href="#trouble2"><span>장애 2: PC 한 대만 안 됨</span><i></i></a></li><li><a href="#trouble3"><span>장애 3: 지사 전체가 안 됨</span><i></i></a></li><li><a href="#acl"><span>손님망 차단 규칙 보완</span><i></i></a></li><li><a href="#all"><span>부족했던 점과 해결한 과정</span><i></i></a></li><li><a href="#interview"><span>AI 면접 리허설</span><i></i></a></li><li><a href="#library"><span>도서관리 사이트</span><i></i></a></li><li><a href="#roles"><span>AI와 나눈 역할</span><i></i></a></li><li><a href="#career"><span>경력과 교육</span><i></i></a></li></ol></div></div></div></div><p class="ft"></p></section>
 <section class="s" id="projects"><div class="c"><h2>네트워크 프로젝트</h2><div class="b"><div class="cards"><a href="#lab"><span class="pic"><svg class="map" viewBox="0 0 640 470" role="img" aria-label="직접 구성한 회사 네트워크. 본사 라우터가 스위치, 지사, 인터넷을 잇는다">
 <rect x="6" y="150" width="372" height="314" rx="8" fill="#eef3fe"/><text x="22" y="178" font-size="16" font-weight="600">본사</text>
 <rect x="408" y="262" width="226" height="202" rx="8" fill="#eef3fe"/><text x="424" y="290" font-size="16" font-weight="600">지사</text>
@@ -257,6 +259,9 @@ const S=[...document.querySelectorAll('.s')],G=[...document.querySelectorAll('.g
 
 /* PDF 쪽 번호 */
 [...document.querySelectorAll('.s,.d')].forEach((s,i,a)=>{if(i)s.querySelector('.ft').append(el('span',{textContent:'박진우, 인프라 엔지니어'+(i<S.length?'':' (자세한 자료)')}),el('span',{textContent:`${i+1} / ${a.length}`}))});
+
+/* PDF 목차의 쪽 번호 */
+{const P=[...document.querySelectorAll('.s,.d')];document.querySelectorAll('.toc a').forEach(a=>{const t=$(a.hash.slice(1));a.lastChild.textContent=P.indexOf(t.matches('.s')?t:t.querySelector('.d'))+1})}
 
 /* 지금 보고 있는 구역을 메뉴에 표시 */
 const links=[...document.querySelectorAll('#menu a')];
