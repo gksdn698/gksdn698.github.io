@@ -2,13 +2,12 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>박진우 인프라 엔지니어 포트폴리오</title>
-<meta name="claude:search" content="신입 인프라 엔지니어 지원용 웹 포트폴리오. 위아래로 내려 보는 한 페이지에 이력, 기술, 회사 네트워크 구축과 모니터링, 장애 해결 과정, 다른 프로젝트, AI 활용을 담았고, 카드를 누르면 자세한 내용이 열린다. 흰 배경에 파란색을 강조로만 쓴다.">
+<meta name="claude:search" content="신입 인프라 엔지니어 지원용 웹 포트폴리오. 왼쪽에 사진과 메뉴가 고정되고, 오른쪽을 내려 보며 프로젝트, 장애 해결 과정, AI 활용, 이력, 기술, 자주 묻는 질문을 본다. 카드를 누르면 자세한 내용이 열린다. 흰 배경에 옅은 파란색 메뉴를 쓴다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 /* 화면은 한 페이지로 내려 보고, PDF는 구역마다 한 쪽(16:9)으로 나뉜다 */
-:root{color-scheme:light;--ink:#171b24;--mut:#535b6b;--line:#dde1e8;--soft:#f5f7fa;--blue:#1f4fd8;--ok:#14713f;--no:#c0322a}
+:root{color-scheme:light;--ink:#171b24;--mut:#535b6b;--line:#dde1e8;--soft:#f5f7fa;--side:#edf2fc;--blue:#1f4fd8;--ok:#14713f;--no:#c0322a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:4rem}
 body{margin:0;background:#fff;color:var(--ink);font:1rem/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 body.lock{overflow:hidden}
 h1,h2,h3,p,ul,ol,dl,dd,figure,pre,table{margin:0;padding:0}ul,ol{list-style:none}
@@ -22,24 +21,27 @@ small{font-size:.875em;color:var(--mut)}
 .sub{color:var(--mut);margin-top:.35rem}.cap,figcaption{font-size:.95rem;color:var(--mut);margin-top:.75rem}
 .ft{display:none}
 
-header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line)}
-header>div{max-width:72rem;margin:auto;min-height:3.5rem;padding:0 1.5rem;display:flex;align-items:center;gap:.25rem}
-header b{margin-right:auto;white-space:nowrap}
-nav{display:flex}nav a{flex:none;display:flex;align-items:center;height:2.75rem;padding:0 .75rem;color:var(--mut);text-decoration:none;white-space:nowrap}
-nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--blue);font-weight:600}
-.pdf{display:flex;align-items:center;height:2.5rem;padding:0 1rem;margin-left:.5rem;border-radius:.3rem;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
-
-.s{padding:4.5rem 1.5rem}.s:nth-of-type(even){background:var(--soft)}
-.s>.c{max-width:69rem;margin:auto;font-size:1.1rem}
-.cover .c{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:4rem;align-items:center}
-.cover img{width:100%;border-radius:.5rem}
-.say{font-size:1.4rem;line-height:1.6;color:var(--mut);margin-top:1.25rem}
+.side{position:fixed;inset:0 auto 0 0;width:18rem;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:2rem 1.25rem 1.5rem}
+.me{text-align:center;padding-bottom:1.5rem;border-bottom:1px solid #d3dcef}
+.me img{width:8rem;height:8rem;border-radius:50%;object-fit:cover;object-position:50% 12%;margin:0 auto .9rem;background:#fff;border:.25rem solid #fff}
+.me b{display:block;font-size:1.3rem}.me p{color:var(--mut);font-size:.95rem}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1rem}
+.btns a{display:flex;align-items:center;height:2.5rem;padding:0 .9rem;border:1px solid #cbd5ea;border-radius:.45rem;background:#fff;color:var(--ink);text-decoration:none;font-size:.95rem}.btns a:hover{border-color:var(--blue)}
+.btns .pdf{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;flex:1 0 100%;justify-content:center}
+.side h2{font-size:.9rem;color:var(--mut);font-weight:600;letter-spacing:0;margin:1.25rem 0 .3rem .75rem}
+nav a{display:flex;align-items:center;min-height:2.4rem;padding:0 .75rem;border-radius:.45rem;color:var(--ink);text-decoration:none}
+nav a:hover{background:#fff}nav a[aria-current]{background:var(--blue);color:#fff;font-weight:600}
+main{margin-left:18rem;padding:0 2.5rem 6rem}
+.s{max-width:50rem;margin:auto;padding:3.25rem 0}.s+.s{border-top:1px solid var(--line)}
+.s h2{font-size:1.5rem;margin-bottom:1.25rem}
+.cover{padding-top:5rem}.cover h1{font-size:2.6rem;line-height:1.3}
+.intro{font-size:1.15rem;line-height:1.85;margin-top:1.25rem}.pp{display:none}
 .g{display:grid;gap:2rem 2.5rem;margin-top:1.75rem;align-items:start}
 .g2,.w,.n{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.w{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.n{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-.s .g:first-child{margin-top:0}.mid{align-items:center}
-.kv{border-top:2px solid var(--ink);margin-top:1.25rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem}.two+h3{margin-top:2.25rem}
+.kv{border-top:2px solid var(--ink);margin-top:.75rem}
 .kv div{display:grid;grid-template-columns:6.75rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
-.kv dt{font-weight:600}.kv.long div{grid-template-columns:15rem minmax(0,1fr)}.kv small{margin-left:.5rem}
+.kv dt{font-weight:600}.kv.long div{grid-template-columns:13.5rem minmax(0,1fr)}.kv small{margin-left:.5rem}
 table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
 th,td{text-align:left;vertical-align:top;padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line);font-weight:400}
 thead th{color:var(--mut);font-size:.95rem;padding-block:.45rem}tbody th{font-weight:600;white-space:nowrap}
@@ -54,20 +56,18 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 .map{width:100%;height:auto;display:block}.map text{font-family:inherit;fill:var(--ink)}
 .lead{margin-top:1rem;font-size:1.2rem;line-height:1.7}
 
-.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem 2rem;margin-top:1.75rem}
-.tags h3{margin-bottom:.7rem}.tags p{display:flex;flex-wrap:wrap;gap:.45rem}
-.tags span,.chips span{border:1px solid var(--line);background:#fff;border-radius:.3rem;padding:.2rem .65rem;font-size:1rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}.chips span{font-size:.9rem;color:var(--mut)}
-.cards{gap:1.5rem;align-items:stretch}
-.cards>*{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:1.4rem;color:var(--ink);text-decoration:none;overflow:hidden}
-.cards>a:hover{border-color:var(--blue);box-shadow:0 .35rem 1.5rem rgba(20,40,90,.1)}
-.cards b{font-size:1.3rem;line-height:1.4;margin-top:.2rem}.cards .t{color:var(--mut);margin-top:.4rem}
-.cards .pic{align-self:stretch;margin:-1.4rem -1.4rem 1.2rem;aspect-ratio:16/8;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
-.cards .pic img{width:100%;height:100%;object-fit:cover;object-position:top}.cards .pic svg{height:100%;padding:.8rem}
-.more{color:var(--blue);font-style:normal;font-weight:600;font-size:1rem}.cards .more{margin-top:auto;padding-top:1rem}
+.skill dd{color:var(--ink)}
+.cards{display:grid;gap:1rem}
+.cards a{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:0 1.5rem;align-items:center;border:1px solid var(--line);border-radius:.75rem;padding:1.1rem;color:var(--ink);text-decoration:none;background:#fff}
+.cards a:hover{border-color:var(--blue);background:#f6f9ff}
+.cards .pic{height:9.25rem;border-radius:.45rem;overflow:hidden;border:1px solid var(--line);background:#fff}
+.cards .pic img{width:100%;height:100%;object-fit:cover;object-position:top}.cards .pic svg{height:100%;padding:.4rem}
+.cards b{display:block;font-size:1.2rem;line-height:1.45}.cards .k{display:block;color:var(--blue);font-weight:600}.cards .t{display:block;margin-top:.35rem}.cards small{display:block}
+.cards.rows a{grid-template-columns:minmax(0,1fr) auto;padding:1.1rem 1.4rem}
+.more{color:var(--blue);font-style:normal;font-weight:600}
+.qa dt{font-weight:600;font-size:1.15rem;color:var(--blue)}.qa dd{margin:.4rem 0 1.75rem;line-height:1.8}.qa dd:last-child{margin-bottom:0}
 .mm{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.6rem}
 .mm .more{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;border:1px solid var(--blue);border-radius:.3rem;background:#fff;text-decoration:none}.mm .more:hover{background:var(--blue);color:#fff}
-#contact .c{padding-bottom:2rem}
 
 /* 자세히 보기 */
 .grp{display:none;position:fixed;inset:0;z-index:6;background:rgba(18,24,40,.55);overflow-y:auto;padding:2rem 1rem}
@@ -93,36 +93,38 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 #chat textarea{flex:1;height:2.9rem;resize:none;border:1px solid #aeb5c2;border-radius:.4rem;padding:.6rem .75rem;font-size:1rem;line-height:1.4}
 #chat form button{border:0;border-radius:.4rem;background:var(--blue);color:#fff;font-weight:600;padding:0 1rem}
 
+@media screen and (min-width:901px) and (max-height:800px){.side{padding-top:1.25rem}.me img{width:6rem;height:6rem}.me{padding-bottom:1rem}.side h2{margin:.6rem 0 .15rem .75rem}nav a{min-height:1.95rem}.btns{gap:.35rem;margin-top:.75rem}.btns a{padding:0 .65rem;height:2.25rem}.btns .pdf{flex:0 0 auto}}
 @media screen and (max-width:900px){
- html{scroll-padding-top:6.75rem}
- header>div{flex-wrap:wrap;padding:.5rem 1.25rem 0}nav{order:3;width:calc(100% + 2.5rem);margin:0 -1.25rem;padding:0 .5rem;overflow-x:auto;scrollbar-width:none}
- .g2,.g3,.w,.n{grid-template-columns:minmax(0,1fr)}.tags{grid-template-columns:repeat(2,minmax(0,1fr))}.d{padding:2rem 1.5rem}}
-@media screen and (min-width:600px) and (max-width:900px){.cards.g2,.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ html{scroll-padding-top:4rem}
+ .side{display:contents}.me{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 1.1rem;text-align:left;align-items:center;padding:1.5rem 1.25rem;background:var(--side);border:0}
+ .me img{width:5.5rem;height:5.5rem;margin:0;grid-row:1/3}.me b{align-self:end}.me p{align-self:start}.btns{grid-column:1/3;justify-content:flex-start}.btns .pdf{flex:0 0 auto}
+ .side h2,#plist{display:none}#menu{position:sticky;top:0;z-index:3;display:flex;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);padding:.4rem .75rem}#menu a{flex:none;min-height:2.75rem}
+ main{margin:0;padding:0 1.25rem 5rem}.s{max-width:46rem}.cover{padding-top:2.5rem}
+ .g2,.g3,.w,.n{grid-template-columns:minmax(0,1fr)}.d{padding:2rem 1.5rem}}
 @media screen and (max-width:599px){
- .s{padding:3rem 1.25rem}.s>.c{font-size:1rem}h2,.d h2{font-size:1.6rem}.say{font-size:1.15rem}.say br{display:none}
- .cover .c{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:1.5rem}.cover img{width:8.5rem}
- .kv.long div{grid-template-columns:minmax(0,1fr);gap:.1rem}.kv.long dt{color:var(--blue)}.kv div{grid-template-columns:5.5rem minmax(0,1fr)}.kv small{display:block;margin:0}.tags{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+ .s{padding:2.5rem 0}.cover h1{font-size:1.9rem}.cover h1 br{display:none}.intro{font-size:1.05rem}.d h2{font-size:1.6rem}
+ .cards a{grid-template-columns:minmax(0,1fr);gap:.9rem}.cards .pic{height:11rem}.cards.rows a{gap:.4rem}.two{grid-template-columns:minmax(0,1fr);gap:2rem}
+ .kv.long div{grid-template-columns:minmax(0,1fr);gap:.1rem}.kv.long dt{color:var(--blue)}.kv div{grid-template-columns:5.5rem minmax(0,1fr)}.kv small{display:block;margin:0}
  .grp{padding:0}.box{border-radius:0;min-height:100%}.d{padding:1.75rem 1.25rem}pre{font-size:.8rem}
  .wide thead{display:none}.wide tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line)}.wide th,.wide td{display:block;border:0;padding:.1rem 0}.wide td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}
 
 @page{size:1280px 720px;margin:0}
 @media print{html{font-size:16px}body,body.lock{overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- :focus-visible{outline:0}header,#ask,#chat,.bar,.more:not([href^=http]),.mm:not(:has([href^=http])){display:none!important}
- .grp,.box{display:block;position:static;max-width:none;margin:0;padding:0;background:none;overflow:visible;border-radius:0}
- .s,.d{position:relative;width:1280px;height:720px;padding:0 6rem 2.5rem;display:grid;align-items:center;break-after:page;break-inside:avoid;overflow:hidden}
- .d{padding:0 4rem 2.5rem;border:0!important}.grp:last-of-type .d:last-child{break-after:auto}
- .s>.c{max-width:none;margin:0;width:100%;padding:0!important;font-size:1.2rem}.d>.c{width:100%;font-size:1.05rem}h1{font-size:3.5rem}.s h2{font-size:2.25rem}.d h2{font-size:2rem}.cover .c{grid-template-columns:minmax(0,1fr) 17rem}
- .d .shot,.d figure img{max-height:26rem;object-fit:cover;object-position:top}pre{overflow:hidden}
- .ft{display:flex;justify-content:space-between;position:absolute;left:4rem;right:4rem;bottom:1.4rem;color:var(--mut);font-size:.875rem}}
+ :focus-visible{outline:0}.side,#ask,#chat,.bar,.more:not([href^=http]),.mm:not(:has([href^=http])){display:none!important}
+ main{margin:0;padding:0}.grp,.box{display:block;position:static;max-width:none;margin:0;padding:0;background:none;overflow:visible;border-radius:0}
+ .s,.d{position:relative;width:1280px;max-width:none;height:720px;margin:0;border:0!important;display:grid;align-items:center;break-after:page;break-inside:avoid;overflow:hidden}
+ .s{padding:0;background:linear-gradient(90deg,var(--side) 20rem,#fff 0)}.d{padding:0 4rem 2.5rem}.grp:last-of-type .d:last-child{break-after:auto}
+ .s>.c{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:0 6rem;padding:0 4rem 0 2.5rem;align-items:center;font-size:1.1rem}.s h2{font-size:1.9rem;margin:0}
+ .pp{display:block;text-align:center}.pp img{width:12rem;height:12rem;border-radius:50%;object-fit:cover;object-position:50% 12%;margin:0 auto 1.25rem;border:.3rem solid #fff}.pp b{display:block;font-size:1.5rem}.pp a{display:block;font-size:1rem}.cover h1{font-size:3rem}.intro{font-size:1.3rem}
+ .cards.rows a{grid-template-columns:minmax(0,1fr)}
+ .d>.c{width:100%;font-size:1.05rem}.d h2{font-size:2rem}.d .shot,.d figure img{max-height:26rem;object-fit:cover;object-position:top}pre{overflow:hidden}
+ .ft{display:flex;justify-content:space-between;position:absolute;left:4rem;right:4rem;bottom:1.4rem;color:var(--mut);font-size:.875rem}.s .ft{left:2.5rem}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<header><div><b>박진우</b><nav aria-label="목차"><a href="#profile">이력</a><a href="#skills">기술</a><a href="#projects">프로젝트</a><a href="#trouble">장애 해결</a><a href="#growth">부족했던 점</a><a href="#others">다른 프로젝트</a><a href="#ai">AI 활용</a><a href="#contact">연락</a></nav><a class="pdf" href="parkjinwoo-portfolio.pdf" download>PDF 저장</a></div></header>
+<div class="side"><div class="me"><img src="photo.jpg" alt="박진우 증명사진"><b>박진우</b><p>인프라, 네트워크, 모니터링</p><div class="btns"><a href="https://github.com/gksdn698">GitHub</a><a href="mailto:gksdn698@naver.com">이메일</a><a class="pdf" href="parkjinwoo-portfolio.pdf" download>PDF 저장</a></div></div><nav id="menu" aria-label="목차"><a href="#intro">소개</a><a href="#projects">네트워크 프로젝트</a><a href="#trouble">장애 해결</a><a href="#growth">부족했던 점</a><a href="#others">다른 프로젝트</a><a href="#ai">AI 활용</a><a href="#profile">이력</a><a href="#skills">기술</a><a href="#faq">자주 묻는 질문</a></nav><h2>프로젝트 바로 보기</h2><nav id="plist" aria-label="프로젝트"><a href="#lab">회사 네트워크 구축</a><a href="#monitor">네트워크 모니터링</a><a href="#interview">AI 면접 리허설</a><a href="#library">도서관리 사이트</a></nav></div>
 <main>
-<section class="s cover" id="cover"><div class="c"><div><h1>네트워크에 강한<br>신입 인프라 엔지니어<br>박진우입니다</h1><p class="say">연결이 끊기면 어디까지 되는지부터 확인하고, <br>원인을 한 구간씩 좁혀 갑니다.</p></div><img src="photo.jpg" alt="박진우 증명사진"></div><p class="ft"></p></section>
-<section class="s" id="profile"><div class="c"><div class="g g2 duo"><div><h2>인적 사항</h2><dl class="kv"><div><dt>희망 직무</dt><dd>인프라 엔지니어</dd></div><div><dt>병역</dt><dd>군필</dd></div><div><dt>운전면허</dt><dd>2종 보통</dd></div><div><dt>이메일</dt><dd><a href="mailto:gksdn698@naver.com">gksdn698@naver.com</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/gksdn698">github.com/gksdn698</a></dd></div></dl></div><div><h2>자격증</h2><dl class="kv"><div><dt>2026.06</dt><dd>ADsP <small>한국데이터산업진흥원</small></dd></div><div><dt>2026.03</dt><dd>SQLD <small>한국데이터산업진흥원</small></dd></div><div><dt>2025.09</dt><dd>정보처리기사 <small>한국산업인력공단</small></dd></div></dl></div></div></div><p class="ft"></p></section>
-<section class="s" id="history"><div class="c"><h2>경력과 교육</h2><dl class="kv long"><div><dt>2026.12.15 ~ 2027.01.06</dt><dd>AI 프로덕트 매니저 과정 (진행 중) <small>청년도약 인재양성 부트캠프, 대구가톨릭대학교</small></dd></div><div><dt>2025.07 (1개월)</dt><dd>신라시스템 현장실습 <small>X-ray 데이터 라벨링과 검토</small></dd></div><div><dt>2023.11 ~ 2024.06</dt><dd>Java와 Spring 통합시스템 구축 개발자 양성과정 <small>중앙직업전문학교</small></dd></div><div><dt>2019.03 ~ 2026.02</dt><dd>대구가톨릭대학교 컴퓨터공학과 졸업</dd></div></dl><p class="mm"><a class="more" href="#career">경력과 교육 자세히</a></p></div><p class="ft"></p></section>
-<section class="s" id="skills"><div class="c"><h2>기술과 협업 도구</h2><div class="tags"><div><h3>네트워크</h3><p><span>VLAN</span><span>OSPF</span><span>DHCP</span><span>NAT</span><span>ACL</span></p></div><div><h3>서버와 모니터링</h3><p><span>Linux(WSL)</span><span>Docker</span><span>PostgreSQL</span><span>Grafana</span></p></div><div><h3>협업</h3><p><span>Git</span><span>GitHub</span><span>Discord</span><span>VS Code</span></p></div><div><h3>AI</h3><p><span>Claude</span><span>Claude Code</span><span>Gemini API</span></p></div><div><h3>개발</h3><p><span>Java</span><span>Spring MVC</span><span>SQL</span><span>Oracle</span><span>TypeScript</span></p></div></div><p class="cap">네트워크 장비는 Cisco Packet Tracer(시뮬레이터)에서 다뤘습니다.</p></div><p class="ft"></p></section>
-<section class="s" id="projects"><div class="c"><h2>네트워크 프로젝트</h2><div class="g g2 cards"><a href="#lab"><span class="pic"><svg class="map" viewBox="0 0 640 470" role="img" aria-label="직접 구성한 회사 네트워크. 본사 라우터가 스위치, 지사, 인터넷을 잇는다">
+<section class="s cover" id="intro"><div class="c"><div class="pp"><img src="photo.jpg" alt=""><b>박진우</b><a href="mailto:gksdn698@naver.com">gksdn698@naver.com</a><a href="https://github.com/gksdn698">github.com/gksdn698</a></div><div class="b"><h1>네트워크에 강한<br> 신입 인프라 엔지니어 박진우입니다</h1><p class="intro">연결이 끊기면 어디까지 되는지부터 확인하고, 원인을 한 구간씩 좁혀 갑니다. 가상 회사 네트워크를 구축해 장애 세 건을 해결했고, 실제 인터넷 상태를 재는 모니터링으로 알림과 백업 복구까지 확인했습니다.</p></div></div><p class="ft"></p></section>
+<section class="s" id="projects"><div class="c"><h2>네트워크 프로젝트</h2><div class="b"><div class="cards"><a href="#lab"><span class="pic"><svg class="map" viewBox="0 0 640 470" role="img" aria-label="직접 구성한 회사 네트워크. 본사 라우터가 스위치, 지사, 인터넷을 잇는다">
 <rect x="6" y="150" width="372" height="314" rx="8" fill="#eef3fe"/><text x="22" y="178" font-size="16" font-weight="600">본사</text>
 <rect x="408" y="262" width="226" height="202" rx="8" fill="#eef3fe"/><text x="424" y="290" font-size="16" font-weight="600">지사</text>
 <g stroke="#171b24" stroke-width="2.5" fill="none"><path d="M310 200V62H520M310 218H190V300M56 372V300H326V372M146 300V372M236 300V372M340 218H520V350M520 350V410"/></g>
@@ -131,12 +133,14 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 <g font-size="16" font-weight="600" text-anchor="middle"><text x="310" y="224">HQ</text><text x="520" y="330">BRANCH</text><text x="310" y="68">ISP</text><text x="191" y="304">스위치</text></g>
 <g font-size="16" font-weight="600" text-anchor="middle" style="fill:#fff"><text x="56" y="395" style="fill:#fff">영업팀</text><text x="146" y="395" style="fill:#fff">개발팀</text><text x="236" y="395" style="fill:#fff">손님</text><text x="326" y="395" style="fill:#fff">서버</text><text x="520" y="415" style="fill:#fff">PC</text><text x="529" y="68" style="fill:#fff">인터넷</text></g>
 <g font-size="15" text-anchor="middle"><text x="56" y="436">VLAN 10</text><text x="146" y="436">VLAN 20</text><text x="236" y="436">VLAN 40</text><text x="326" y="436">VLAN 50</text></g>
-<g font-size="15"><text x="322" y="128">NAT</text><text x="444" y="208" text-anchor="middle">OSPF</text></g></svg></span><small>2026.12.29 ~ 12.30</small><b>회사 네트워크 구축</b><span class="t">부서, 손님, 서버를 나누고 지사와 인터넷까지 연결</span><span class="chips"><span>VLAN</span><span>OSPF</span><span>NAT</span><span>ACL</span></span><i class="more">자세히 보기</i></a><a href="#monitor"><span class="pic"><img src="network-dashboard.jpg" alt="Grafana 대시보드"></span><small>2026.12.24 ~ 12.29</small><b>네트워크 모니터링</b><span class="t">실제 인터넷을 1분마다 재고, 끊기면 디스코드로 알림</span><span class="chips"><span>Docker</span><span>PostgreSQL</span><span>Grafana</span></span><i class="more">자세히 보기</i></a></div></div><p class="ft"></p></section>
-<section class="s" id="trouble"><div class="c"><h2>장애 해결 과정</h2><div class="g g3 cards"><a href="#trouble1"><small>실습 중 실수</small><b>IP를 고쳤는데도 통신이 안 됨</b><span class="t">라우터에 남아 있던 이전 ARP 정보가 원인</span><i class="more">해결 과정 보기</i></a><a href="#trouble2"><small>원인 찾기 연습</small><b>PC 한 대만 통신이 안 됨</b><span class="t">다른 VLAN에 배정된 스위치 포트가 원인</span><i class="more">해결 과정 보기</i></a><a href="#trouble3"><small>원인 찾기 연습</small><b>지사 전체가 통신이 안 됨</b><span class="t">OSPF 설정에서 빠진 네트워크가 원인</span><i class="more">해결 과정 보기</i></a></div></div><p class="ft"></p></section>
-<section class="s" id="growth"><div class="c"><h2>부족했던 점과 고친 방법</h2><table class="wide lg"><tbody><tr><th>IP를 손으로 잘못 입력</th><td>DHCP로 자동 배정하게 바꿈</td></tr><tr><th>손님망 차단을 일부만 시험</th><td>막을 곳을 모두 시험하고, 빠진 규칙을 추가</td></tr><tr><th>접속만 되면 정상으로 판단</th><td>응답 시간까지 분석하고, 느려짐 알림을 추가</td></tr></tbody></table><p class="mm"><a class="more" href="#acl">차단 규칙을 고친 과정</a><a class="more" href="#all">전체 보기</a></p></div><p class="ft"></p></section>
-<section class="s" id="others"><div class="c"><h2>이런 것도 만들어 봤습니다</h2><div class="g g2 cards"><a href="#interview"><span class="pic"><img src="interview-home.jpg" alt="AI 면접 리허설 첫 화면"></span><small>2026.12.15 ~ 12.24</small><b>AI 면접 리허설</b><span class="t">말 습관까지 돌아보는 면접 연습 웹</span><span class="chips"><span>Next.js</span><span>Supabase</span><span>Gemini API</span></span><i class="more">자세히 보기</i></a><a href="#library"><span class="pic"><img src="library-list.jpg" alt="도서관리 사이트의 도서 목록"></span><small>2024.02 ~ 2024.06, 2026.12 수정</small><b>도서관리 사이트</b><span class="t">2년 전 못 찾은 버그의 원인을 찾아 수정</span><span class="chips"><span>Java</span><span>Spring MVC</span><span>Oracle</span></span><i class="more">자세히 보기</i></a></div></div><p class="ft"></p></section>
-<section class="s" id="ai"><div class="c"><h2>AI 활용</h2><div class="g g3 cards"><div><b>맡깁니다</b><span class="t">명령과 코드의 초안을 Claude와 Claude Code로 빠르게 만듭니다.</span></div><div><b>확인합니다</b><span class="t">직접 실행하고 시험합니다. AI가 만든 차단 규칙의 빈틈도 시험으로 확인했습니다.</span></div><div><b>서비스에 넣습니다</b><span class="t">AI 면접 리허설에 Gemini API로 답변 피드백을 넣었습니다.</span></div></div><p class="mm"><a class="more" href="#roles">프로젝트별 역할 보기</a></p></div><p class="ft"></p></section>
-<section class="s" id="contact"><div class="c"><h2>궁금한 점은 편하게 물어봐 주세요</h2><dl class="kv"><div><dt>이메일</dt><dd><a href="mailto:gksdn698@naver.com">gksdn698@naver.com</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/gksdn698">github.com/gksdn698</a></dd></div><div><dt>웹사이트</dt><dd><a href="https://gksdn698.github.io">gksdn698.github.io</a></dd></div></dl></div><p class="ft"></p></section>
+<g font-size="15"><text x="322" y="128">NAT</text><text x="444" y="208" text-anchor="middle">OSPF</text></g></svg></span><span><small>2026.12.29 ~ 12.30, 개인 실습</small><b>회사 네트워크 구축</b><span class="k">VLAN, OSPF, NAT, ACL</span><span class="t">부서와 손님, 서버를 나누고 지사와 인터넷까지 연결했습니다. 손님은 인터넷만 쓰게 막았습니다.</span></span></a><a href="#monitor"><span class="pic"><img src="network-dashboard.jpg" alt="Grafana 대시보드"></span><span><small>2026.12.24 ~ 12.29, 개인 프로젝트</small><b>네트워크 모니터링</b><span class="k">Docker, PostgreSQL, Grafana</span><span class="t">실제 인터넷을 1분마다 재고, 끊기면 디스코드로 알립니다. 백업이 복구되는 것도 확인했습니다.</span></span></a></div></div></div><p class="ft"></p></section>
+<section class="s" id="trouble"><div class="c"><h2>장애 해결 과정</h2><div class="b"><div class="cards rows"><a href="#trouble1"><span><small>실습 중 실수</small><b>IP를 고쳤는데도 통신이 안 됨</b><span class="t">라우터에 남아 있던 이전 ARP 정보가 원인</span></span><i class="more">해결 과정</i></a><a href="#trouble2"><span><small>원인 찾기 연습</small><b>PC 한 대만 통신이 안 됨</b><span class="t">다른 VLAN에 배정된 스위치 포트가 원인</span></span><i class="more">해결 과정</i></a><a href="#trouble3"><span><small>원인 찾기 연습</small><b>지사 전체가 통신이 안 됨</b><span class="t">OSPF 설정에서 빠진 네트워크가 원인</span></span><i class="more">해결 과정</i></a></div></div></div><p class="ft"></p></section>
+<section class="s" id="growth"><div class="c"><h2>부족했던 점</h2><div class="b"><table class="wide lg"><thead><tr><th>부족했던 점</th><th>고친 방법</th></tr></thead><tbody><tr><th>IP를 손으로 잘못 입력</th><td>DHCP로 자동 배정하게 바꿈</td></tr><tr><th>손님망 차단을 일부만 시험</th><td>막을 곳을 모두 시험하고, 빠진 규칙을 추가</td></tr><tr><th>접속만 되면 정상으로 판단</th><td>응답 시간까지 분석하고, 느려짐 알림을 추가</td></tr></tbody></table><p class="mm"><a class="more" href="#acl">차단 규칙을 고친 과정</a><a class="more" href="#all">전체 보기</a></p></div></div><p class="ft"></p></section>
+<section class="s" id="others"><div class="c"><h2>다른 프로젝트</h2><div class="b"><div class="cards"><a href="#interview"><span class="pic"><img src="interview-home.jpg" alt="AI 면접 리허설 첫 화면"></span><span><small>2026.12.15 ~ 12.24, 개인 프로젝트</small><b>AI 면접 리허설</b><span class="k">Next.js, Supabase, Gemini API</span><span class="t">말 습관까지 돌아보는 면접 연습 웹입니다. Claude Code로 바이브 코딩했습니다.</span></span></a><a href="#library"><span class="pic"><img src="library-list.jpg" alt="도서관리 사이트의 도서 목록"></span><span><small>2024.02 ~ 2024.06, 2026.12 수정</small><b>도서관리 사이트</b><span class="k">Java, Spring MVC, Oracle</span><span class="t">혼자 만든 첫 웹입니다. 2년 전 못 찾은 버그의 원인을 찾아 고쳤습니다.</span></span></a></div></div></div><p class="ft"></p></section>
+<section class="s" id="ai"><div class="c"><h2>AI 활용</h2><div class="b"><dl class="kv"><div><dt>맡깁니다</dt><dd>명령과 코드의 초안을 Claude와 Claude Code로 빠르게 만듭니다.</dd></div><div><dt>확인합니다</dt><dd>직접 실행하고 시험합니다. AI가 만든 차단 규칙의 빈틈도 시험으로 확인했습니다.</dd></div><div><dt>넣습니다</dt><dd>AI 면접 리허설에 Gemini API로 답변 피드백을 넣었습니다.</dd></div></dl><p class="mm"><a class="more" href="#roles">프로젝트별 역할 보기</a></p></div></div><p class="ft"></p></section>
+<section class="s" id="profile"><div class="c"><h2>이력</h2><div class="b"><div class="two"><div><h3>인적 사항</h3><dl class="kv"><div><dt>희망 직무</dt><dd>인프라 엔지니어</dd></div><div><dt>병역</dt><dd>군필</dd></div><div><dt>운전면허</dt><dd>2종 보통</dd></div></dl></div><div><h3>자격증</h3><dl class="kv"><div><dt>2026.06</dt><dd>ADsP</dd></div><div><dt>2026.03</dt><dd>SQLD</dd></div><div><dt>2025.09</dt><dd>정보처리기사</dd></div></dl></div></div><h3>경력과 교육</h3><dl class="kv long"><div><dt>2026.12.15 ~ 2027.01.06</dt><dd>AI 프로덕트 매니저 과정 (진행 중)<br><small>청년도약 인재양성 부트캠프, 대구가톨릭대학교</small></dd></div><div><dt>2025.07 (1개월)</dt><dd>신라시스템 현장실습<br><small>X-ray 데이터 라벨링과 검토</small></dd></div><div><dt>2023.11 ~ 2024.06</dt><dd>Java와 Spring 통합시스템 구축 개발자 양성과정<br><small>중앙직업전문학교</small></dd></div><div><dt>2019.03 ~ 2026.02</dt><dd>대구가톨릭대학교 컴퓨터공학과 졸업</dd></div></dl><p class="mm"><a class="more" href="#career">경력과 교육 자세히</a></p></div></div><p class="ft"></p></section>
+<section class="s" id="skills"><div class="c"><h2>기술과 협업 도구</h2><div class="b"><dl class="kv skill"><div><dt>네트워크</dt><dd>VLAN, OSPF, DHCP, NAT, ACL <small>Packet Tracer 실습</small></dd></div><div><dt>서버</dt><dd>Linux(WSL), Docker, PostgreSQL</dd></div><div><dt>모니터링</dt><dd>Grafana, Discord 알림</dd></div><div><dt>협업</dt><dd>Git, GitHub, Discord, VS Code</dd></div><div><dt>AI</dt><dd>Claude, Claude Code, Gemini API</dd></div><div><dt>개발</dt><dd>Java, Spring MVC, SQL, Oracle, TypeScript</dd></div></dl></div></div><p class="ft"></p></section>
+<section class="s" id="faq"><div class="c"><h2>자주 묻는 질문</h2><div class="b"><dl class="qa"><dt>어떤 인프라를 다뤄 봤나요?</dt><dd>가상 회사의 스위치 2대와 라우터 3대를 연결했고, 노트북에 Docker로 측정 프로그램, DB, Grafana를 띄워 모니터링을 돌렸습니다.</dd><dt>장애가 나면 무엇부터 확인하나요?</dt><dd>먼저 ping으로 어디까지 되는지 봅니다. 한 대만 안 되면 IP, 게이트웨이, 스위치 포트의 VLAN 순서로, 여러 대가 안 되면 라우터의 포트, 경로, OSPF 이웃 순서로 확인합니다.</dd><dt>아직 부족한 점은 무엇인가요?</dt><dd>네트워크 장비는 시뮬레이터로 다뤘고, 리눅스 서버 운영과 클라우드는 아직 경험이 없습니다. 명령 대부분은 AI의 도움을 받아 작성했습니다.</dd></dl></div></div><p class="ft"></p></section>
 </main>
 
 <div class="grp" id="lab" role="dialog" aria-modal="true" aria-label="회사 네트워크 구축" tabindex="-1"><div class="box"><div class="bar"><button>닫기</button></div>
@@ -255,15 +259,15 @@ const S=[...document.querySelectorAll('.s')],G=[...document.querySelectorAll('.g
 [...document.querySelectorAll('.s,.d')].forEach((s,i,a)=>{if(i)s.querySelector('.ft').append(el('span',{textContent:'박진우, 인프라 엔지니어'+(i<S.length?'':' (자세한 자료)')}),el('span',{textContent:`${i+1} / ${a.length}`}))});
 
 /* 지금 보고 있는 구역을 메뉴에 표시 */
-const links=[...document.querySelectorAll('nav a')];
-const spy=()=>{const y=innerHeight*.35;let a;for(const l of links)if($(l.hash.slice(1)).getBoundingClientRect().top<=y)a=l;if(scrollY+innerHeight>document.documentElement.scrollHeight-4)a=links.at(-1);
+const links=[...document.querySelectorAll('#menu a')];
+const spy=()=>{const y=Math.min(innerHeight*.25,scrollY+80);let a=links[0];for(const l of links)if($(l.hash.slice(1)).getBoundingClientRect().top<=y)a=l;if(scrollY>0&&scrollY+innerHeight>document.documentElement.scrollHeight-4)a=links.at(-1);
  if(a?.hasAttribute('aria-current'))return;links.forEach(l=>l.removeAttribute('aria-current'));a?.setAttribute('aria-current','true');const n=a?.parentNode;if(n&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-40};
 addEventListener('scroll',spy,{passive:true});spy();
 
 /* 자세히 보기: 주소에 #이름이 붙어서 뒤로 가기로도 닫힌다 */
 let from;
 const sync=()=>{const g=G.find(x=>'#'+x.id==location.hash),o=G.find(x=>x.classList.contains('open'));if(g==o)return;
- o?.classList.remove('open');document.body.classList.toggle('lock',!!g);for(const n of [document.querySelector('header'),document.querySelector('main'),$('ask')])n.inert=!!g;
+ o?.classList.remove('open');document.body.classList.toggle('lock',!!g);for(const n of [document.querySelector('.side'),document.querySelector('main'),$('ask')])n.inert=!!g;
  if(g){g.classList.add('open');g.scrollTop=0;g.focus()}else from?.focus({preventScroll:true})};
 const show=id=>{if(!G.some(g=>g.id==id)){$(id).scrollIntoView();return}from=document.activeElement;history.pushState({d:1},'','#'+id);sync()};
 const shut=()=>{if(!G.some(g=>g.classList.contains('open')))return false;if(history.state?.d)history.back();else{history.replaceState(null,'',location.pathname);sync()}return true};
