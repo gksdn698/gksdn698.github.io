@@ -39,7 +39,8 @@ nav a:hover{color:var(--blue)}nav a[aria-current]{color:var(--blue);font-weight:
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 24rem;min-height:30rem;border-radius:1.75rem;background:var(--box);overflow:hidden}
 .hi{align-self:center;padding:3rem 2.5rem 3rem 3.5rem}.hi h1{font-size:5rem;line-height:1.15}
 .hi .jb{font-size:1.5rem;font-weight:700;color:var(--blue);margin-top:.35rem}.hi .in{font-size:1.2rem;line-height:1.75;margin-top:1.1rem}
-.go{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}.go a{display:flex;align-items:center;gap:.6rem;min-height:3.1rem;padding:0 1.35rem;border-radius:2rem;border:1px solid #c3cfe8;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}.go a:hover{border-color:var(--blue);color:var(--blue)}
+.go{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}.go a,.em{display:flex;align-items:center;gap:.6rem;min-height:3.1rem;padding:0 1.35rem;border-radius:2rem;border:1px solid #c3cfe8;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}.em{cursor:pointer;padding-right:.45rem!important}.em button{border:0;border-radius:2rem;background:var(--box);color:var(--blue);font-weight:600;font-size:.95rem;min-width:4.4rem;min-height:2.3rem;padding:0 .6rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.go a:hover,.em:hover{border-color:var(--blue);color:var(--blue)}
 .go svg,.pdf svg{width:1.3rem;height:1.3rem;flex:none}
 .ph{display:grid;place-items:center;background:#f1f5fe;border-bottom-left-radius:10rem}.ph img{width:16.5rem;aspect-ratio:3/4;object-fit:cover;border-radius:1.25rem}.pr{display:none}
 
@@ -75,11 +76,6 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 .map{width:100%;height:auto;display:block}.map text{font-family:inherit;fill:var(--ink)}
 .lead{margin-top:1rem;font-size:1.2rem;line-height:1.7}
 
-#mail{margin:auto;width:min(30rem,calc(100vw - 2rem));border:0;border-radius:.75rem;padding:1.5rem;color:var(--ink)}#mail::backdrop{background:rgba(20,26,40,.5)}
-.mt{display:flex;align-items:center;justify-content:space-between;font-size:1.25rem}.mt button{border:0;background:none;width:2.75rem;height:2.75rem;margin:-.5rem -.75rem -.5rem 0;font-size:1.6rem;line-height:1;color:var(--ink)}
-#mail p{margin:.6rem 0 .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}#mc{border:0;background:none;color:var(--blue);font-weight:600;min-height:2.5rem;padding:0;font-size:1rem}
-#mb{width:100%;display:block;resize:vertical;border:1px solid #aeb5c2;border-radius:.45rem;padding:.7rem .85rem;font:inherit;line-height:1.6}
-.ma{display:flex;gap:.6rem;margin:.9rem 0}.ma a{flex:1;display:flex;align-items:center;justify-content:center;min-height:3rem;border:1px solid var(--blue);border-radius:.45rem;color:var(--blue);font-weight:600;text-decoration:none}.ma a:first-child{background:var(--blue);color:#fff}#mail small{display:block;margin:0}
 /* 자세히 보기 */
 .grp{display:none;position:fixed;inset:0;z-index:6;background:rgba(18,24,40,.55);overflow-y:auto;padding:2rem 1rem}
 .grp.open{display:block}
@@ -96,7 +92,7 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
  .g2,.g3,.w,.n{grid-template-columns:minmax(0,1fr)}.d{padding:2rem 1.5rem}}
 @media screen and (max-width:599px){
  .s{padding:3.25rem 1.25rem}#others{padding-top:0}.cover{padding-top:1rem}.s h2{font-size:1.8rem;margin-bottom:1.25rem}.s .b+.b{margin-top:3.25rem}.d h2{font-size:1.6rem}
- .hero{grid-template-columns:minmax(0,1fr)}.hi{padding:2rem 1.5rem 1.75rem}.hi h1{font-size:3.25rem}.hi .jb{font-size:1.25rem}.hi .in{font-size:1.05rem}.go{gap:.6rem;margin-top:1.4rem}.go a{padding:0 1.1rem}.ph{order:-1;place-items:start;background:none;border-radius:0;padding:1.75rem 1.5rem 0}.ph img{width:7.5rem;border-radius:1rem}.hero .hi{padding-top:1.25rem}
+ .hero{grid-template-columns:minmax(0,1fr)}.hi{padding:2rem 1.5rem 1.75rem}.hi h1{font-size:3.25rem}.hi .jb{font-size:1.25rem}.hi .in{font-size:1.05rem}.go{gap:.6rem;margin-top:1.4rem}.go a,.em{padding:0 1rem;font-size:.95rem}.em{gap:.45rem}.em button{min-width:3.7rem;padding:0 .3rem;font-size:.9rem}.hero .hi{padding-inline:1.25rem}.ph{order:-1;place-items:start;background:none;border-radius:0;padding:1.75rem 1.25rem 0}.ph img{width:7.5rem;border-radius:1rem}.hero .hi{padding-top:1.25rem}
  .cards{grid-template-columns:minmax(0,1fr);gap:1.25rem}.tx{padding:1.1rem 1.25rem 1.3rem}
  .ln{grid-template-columns:minmax(0,1fr) auto}.ln .l{grid-column:1/3}.ln b{font-size:1.1rem}.sk .ln{grid-template-columns:minmax(0,1fr);gap:.8rem}.sk ul{gap:.8rem 1.5rem}.sk li{font-size:1rem}.ed{gap:1.75rem 1.5rem}.ed.o{grid-template-columns:minmax(0,1fr)}
  .kv.long div{grid-template-columns:minmax(0,1fr);gap:.1rem}.kv.long dt{color:var(--blue)}.kv div{grid-template-columns:5.5rem minmax(0,1fr)}.kv small{display:block;margin:0}
@@ -105,12 +101,12 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 
 @page{size:1280px 720px;margin:0}
 @media print{html{font-size:16px}body,body.lock{overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- :focus-visible{outline:0}header,#mail,.bar,.np,.more:not([href^=http]),.mm:not(:has([href^=http])){display:none!important}
+ :focus-visible{outline:0}header,.bar,.np,.em button,.more:not([href^=http]),.mm:not(:has([href^=http])){display:none!important}
  main{margin:0;padding:0}.grp,.box{display:block;position:static;max-width:none;margin:0;padding:0;background:none;overflow:visible;border-radius:0}
  .s,.d{position:relative;width:1280px;max-width:none;height:720px;margin:0;border:0!important;display:grid;align-items:center;break-after:page;break-inside:avoid;overflow:hidden}
  .s,#others{padding:0 4rem 2rem}.d{padding:0 4rem 2.5rem}.grp:last-of-type .d:last-child{break-after:auto}
  .s>.c{width:100%;max-width:none}.s h2{font-size:2.2rem;margin-bottom:1.25rem}.s .b+.b{margin-top:2rem}#toc{display:grid}
- .cover{padding-bottom:0}.hero{height:600px;grid-template-columns:minmax(0,1fr) 27rem}.hi h1{font-size:5.75rem}.pr{display:inline}.ph img{width:19rem}
+ .cover{padding-bottom:0}.hero{height:600px;grid-template-columns:minmax(0,1fr) 27rem}.hi h1{font-size:5.75rem}.pr{display:inline}.em{padding-right:1.35rem!important}.ph img{width:19rem}
  .ln{padding:.6rem 0;grid-template-columns:15rem minmax(0,1fr)}.ln b{font-size:1.1rem}.qa .ln{padding:1.5rem 0}.sk .ln{padding:.7rem 0}.ed.o{gap:1.5rem 3rem}
  .d>.c{width:100%;font-size:1.05rem}.d h2{font-size:2rem}.d .shot,.d figure img{max-height:26rem;object-fit:cover;object-position:top}pre{overflow:hidden}
  .ft{display:flex;justify-content:space-between;position:absolute;left:4rem;right:4rem;bottom:1.4rem;color:var(--mut);font-size:.875rem}}
@@ -118,7 +114,7 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 </style></head><body>
 <header><div><b>박진우</b><nav id="menu" aria-label="목차"><a href="#intro">소개</a><a href="#projects">프로젝트</a><a href="#trouble">장애 해결</a><a href="#profile">이력</a><a href="#faq">질문</a></nav><a class="pdf" href="parkjinwoo-portfolio.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>PDF 저장</a></div></header>
 <main>
-<section class="s cover" id="intro"><div class="c"><div class="hero"><div class="hi"><h1>박진우</h1><p class="jb">인프라 엔지니어</p><p class="in">네트워크에 강한 신입 인프라 엔지니어입니다.<br>연결이 끊기면 원인을 한 구간씩 좁혀 찾습니다.</p><div class="go"><a href="https://github.com/gksdn698" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="np">GitHub</span><span class="pr">github.com/gksdn698</span></a><a class="em" href="mailto:gksdn698@naver.com" aria-label="gksdn698@naver.com으로 메일 쓰기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>gksdn698@naver.com</a></div></div><div class="ph"><img src="photo.jpg" alt="박진우 증명사진"></div></div></div><p class="ft"></p></section>
+<section class="s cover" id="intro"><div class="c"><div class="hero"><div class="hi"><h1>박진우</h1><p class="jb">인프라 엔지니어</p><p class="in">네트워크에 강한 신입 인프라 엔지니어입니다.<br>연결이 끊기면 원인을 한 구간씩 좁혀 찾습니다.</p><div class="go"><a href="https://github.com/gksdn698" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="np">GitHub</span><span class="pr">github.com/gksdn698</span></a><div class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="addr">gksdn698@naver.com</span><button aria-label="메일 주소 복사">복사</button><span class="sr" role="status"></span></div></div></div><div class="ph"><img src="photo.jpg" alt="박진우 증명사진"></div></div></div><p class="ft"></p></section>
 <section class="s" id="toc"><div class="c"><div class="b"><div class="hd"><h2>목차</h2></div><div class="two"><div><h3>본문</h3><ol class="toc"><li><a href="#projects"><span>네트워크 프로젝트</span><i></i></a></li><li><a href="#others"><span>다른 프로젝트</span><i></i></a></li><li><a href="#trouble"><span>장애 해결과 부족했던 점</span><i></i></a></li><li><a href="#profile"><span>학력, 자격, 경력</span><i></i></a></li><li><a href="#skills"><span>기술과 AI 활용</span><i></i></a></li><li><a href="#faq"><span>자주 묻는 질문</span><i></i></a></li></ol></div><div><h3>자세한 자료</h3><ol class="toc"><li><a href="#lab"><span>회사 네트워크 구축</span><i></i></a></li><li><a href="#monitor"><span>네트워크 모니터링</span><i></i></a></li><li><a href="#trouble1"><span>장애 1: IP를 고쳐도 통신이 안 됨</span><i></i></a></li><li><a href="#trouble2"><span>장애 2: PC 한 대만 안 됨</span><i></i></a></li><li><a href="#trouble3"><span>장애 3: 지사 전체가 안 됨</span><i></i></a></li><li><a href="#acl"><span>손님망 차단 규칙 보완</span><i></i></a></li><li><a href="#all"><span>부족했던 점과 해결한 과정</span><i></i></a></li><li><a href="#interview"><span>AI 면접 리허설</span><i></i></a></li><li><a href="#library"><span>도서관리 사이트</span><i></i></a></li><li><a href="#roles"><span>AI와 나눈 역할</span><i></i></a></li><li><a href="#career"><span>경력과 교육</span><i></i></a></li></ol></div></div></div></div><p class="ft"></p></section>
 <section class="s t" id="projects"><div class="c"><div class="b"><div class="hd"><h2>네트워크 프로젝트</h2></div><div class="cards"><a href="#lab"><span class="pic"><svg class="map" viewBox="0 0 640 470" role="img" aria-label="직접 구성한 회사 네트워크. 본사 라우터가 스위치, 지사, 인터넷을 잇는다">
 <rect x="6" y="150" width="372" height="314" rx="8" fill="#eef3fe"/><text x="22" y="178" font-size="16" font-weight="600">본사</text>
@@ -240,10 +236,10 @@ Extended IP access list GUEST-IN
 <h3 style="margin-top:1.75rem">Java와 Spring을 활용한 통합시스템 구축 개발자 양성과정</h3><p class="sub">2023.11 ~ 2024.06, 중앙직업전문학교</p><dl class="kv" style="margin-top:.8rem"><div><dt>프로그래밍</dt><dd>Java, 객체지향 프로그래밍</dd></div><div><dt>데이터</dt><dd>SQL과 데이터베이스</dd></div><div><dt>웹</dt><dd>웹사이트 개발, Spring 기반 개발</dd></div><div><dt>결과물</dt><dd>도서관리 사이트 (1인 개발, 2024.02 ~ 2024.06)</dd></div></dl></div>
 </div></div><p class="ft"></p></section></div></div>
 
-<dialog id="mail" aria-label="박진우에게 메일 쓰기"><div class="mt"><b>박진우에게 메일 쓰기</b><button id="mx" aria-label="닫기">×</button></div><p>받는 사람 <strong>gksdn698@naver.com</strong> <button id="mc">주소 복사</button></p><textarea id="mb" rows="6" aria-label="메일 내용" placeholder="내용을 적어 주세요"></textarea><div class="ma"><a id="mg" target="_blank" rel="noopener">Gmail로 쓰기</a><a id="ml">메일 앱으로 쓰기</a></div><small>누르면 주소와 내용이 채워진 메일 화면이 열립니다. 거기서 보내기를 누르면 됩니다. 다른 메일을 쓰시면 주소를 복사해 주세요.</small></dialog>
+
 
 <script>{
-const $=i=>document.getElementById(i),MAIL='gksdn698@naver.com';
+const $=i=>document.getElementById(i);
 const el=(t,o={})=>Object.assign(document.createElement(t),o);
 const S=[...document.querySelectorAll('.s')],G=[...document.querySelectorAll('.grp')];
 
@@ -271,10 +267,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 addEventListener('popstate',sync);addEventListener('hashchange',sync);sync();
 addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
 
-/* 메일 쓰기 창: 메일 앱이 없어도 Gmail이나 주소 복사로 보낼 수 있다 */
-const gm=(s,b)=>`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
-const fill=()=>{const s='[포트폴리오] 박진우 님께',b=$('mb').value;$('mg').href=gm(s,b);$('ml').href=`mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replace(/\n/g,'\r\n'))}`};
-$('mb').oninput=fill;$('mx').onclick=()=>$('mail').close();$('mail').onclick=e=>{if(e.target==$('mail'))$('mail').close()};
-document.querySelector('.em').onclick=e=>{e.preventDefault();fill();$('mc').textContent='주소 복사';$('mail').showModal();$('mb').focus()};
-$('mc').onclick=async()=>{try{await navigator.clipboard.writeText(MAIL);$('mc').textContent='복사됨'}catch{$('mc').textContent='복사하지 못했습니다'}};
+/* 메일 주소 복사: 복사가 막히면 주소를 선택해 준다 */
+const em=document.querySelector('.em'),eb=em.querySelector('button'),es=em.querySelector('.sr');let et;
+em.onclick=async()=>{const t=$('addr');let ok=true;
+ try{await navigator.clipboard.writeText(t.textContent)}catch{getSelection().selectAllChildren(t);ok=document.execCommand('copy');if(ok)getSelection().removeAllRanges()}
+ eb.textContent=ok?'복사됨':'선택됨';es.textContent=ok?'메일 주소를 복사했습니다':'메일 주소를 선택했습니다. 직접 복사해 주세요';
+ clearTimeout(et);et=setTimeout(()=>{eb.textContent='복사';es.textContent=''},2000)};
 }</script></body></html>
