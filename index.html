@@ -26,7 +26,13 @@ small{font-size:.875em;color:var(--mut)}
 .me b{display:block;font-size:1.3rem}.me p{color:var(--mut)}
 nav{margin-top:2.5rem}nav a{display:flex;align-items:center;min-height:2.75rem;color:var(--mut);text-decoration:none;font-size:1.05rem}
 nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--blue);font-weight:700}
-.lk{order:1;margin-top:auto;padding-top:1.5rem;display:flex;gap:1.1rem;font-size:.95rem}.lk a{color:var(--mut);text-decoration:none;padding:.4rem 0}.lk a:hover{color:var(--blue)}
+.lk{display:flex;gap:.5rem;margin-top:1.1rem}.lk a{flex:1;display:flex;align-items:center;justify-content:center;min-height:2.6rem;border-radius:.45rem;background:#fff;color:var(--ink);font-weight:500;font-size:.95rem;text-decoration:none}.lk a:hover{color:var(--blue)}.lk .pdf{display:none}
+.side>.pdf{margin-top:auto;flex:none;display:flex;align-items:center;justify-content:center;min-height:3rem;border-radius:.45rem;background:var(--blue);color:#fff;font-weight:600;font-size:1.05rem;text-decoration:none}.side>.pdf:hover{background:#173fb0}
+#mail{margin:auto;width:min(30rem,calc(100vw - 2rem));border:0;border-radius:.75rem;padding:1.5rem;color:var(--ink)}#mail::backdrop{background:rgba(20,26,40,.5)}
+.mt{display:flex;align-items:center;justify-content:space-between;font-size:1.25rem}.mt button{border:0;background:none;width:2.75rem;height:2.75rem;margin:-.5rem -.75rem -.5rem 0;font-size:1.6rem;line-height:1;color:var(--ink)}
+#mail p{margin:.6rem 0 .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem}#mc{border:0;background:none;color:var(--blue);font-weight:600;min-height:2.5rem;padding:0;font-size:1rem}
+#mb{width:100%;display:block;resize:vertical;border:1px solid #aeb5c2;border-radius:.45rem;padding:.7rem .85rem;font:inherit;line-height:1.6}
+.ma{display:flex;gap:.6rem;margin:.9rem 0}.ma a{flex:1;display:flex;align-items:center;justify-content:center;min-height:3rem;border:1px solid var(--blue);border-radius:.45rem;color:var(--blue);font-weight:600;text-decoration:none}.ma a:first-child{background:var(--blue);color:#fff}#mail small{display:block;margin:0}
 main{margin-left:15rem;padding:0 2.5rem 6rem}
 .s{max-width:50rem;margin:auto;padding:3.25rem 0}.s+.s{padding-top:0}#projects,#trouble,#profile,#faq{border-top:1px solid var(--line);padding-top:3.25rem!important}
 .s h2{font-size:1.5rem;margin-bottom:1.25rem}
@@ -93,8 +99,8 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 @media screen and (min-width:901px) and (max-height:600px){.side{padding-top:1.5rem}nav{margin-top:1rem}}
 @media screen and (max-width:900px){
  html{scroll-padding-top:4rem}
- .side{display:contents}.me{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:0 1rem;align-items:center;padding:1.5rem 1.25rem .5rem;background:var(--side)}
- .me img{width:4.5rem;height:4.5rem;margin:0;grid-row:1/3}.me b{align-self:end}.me p{align-self:start}.lk{margin:0;padding:0 1.25rem .75rem;background:var(--side)}.lk a{padding:.6rem 0}
+ .side{display:contents}.me{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:0 1rem;align-items:center;padding:1.5rem 1.25rem 1.1rem;background:var(--side)}
+ .me img{width:4.5rem;height:4.5rem;margin:0;grid-row:1/3}.me b{align-self:end}.me p{align-self:start}.lk{grid-column:1/3;max-width:26rem}.lk a{min-height:2.75rem}.lk .pdf{display:flex;background:var(--blue);color:#fff;font-weight:600}.lk .pdf:hover{color:#fff}.side>.pdf{display:none}
  #menu{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);margin:0;padding:0 1.25rem}#menu a{flex:none;min-height:3rem;font-size:1rem}
  main{margin:0;padding:0 1.25rem 5rem}.s{max-width:46rem}.cover{padding-top:2.5rem}
  .g2,.g3,.w,.n{grid-template-columns:minmax(0,1fr)}.d{padding:2rem 1.5rem}}
@@ -107,7 +113,7 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 
 @page{size:1280px 720px;margin:0}
 @media print{html{font-size:16px}body,body.lock{overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- :focus-visible{outline:0}.side,#ask,#chat,.bar,.more:not([href^=http]),.mm:not(:has([href^=http])){display:none!important}
+ :focus-visible{outline:0}.side,#mail,#ask,#chat,.bar,.more:not([href^=http]),.mm:not(:has([href^=http])){display:none!important}
  main{margin:0;padding:0}.grp,.box{display:block;position:static;max-width:none;margin:0;padding:0;background:none;overflow:visible;border-radius:0}
  .s,.d{position:relative;width:1280px;max-width:none;height:720px;margin:0;border:0!important;display:grid;align-items:center;break-after:page;break-inside:avoid;overflow:hidden}
  .s{padding:0;background:linear-gradient(90deg,var(--side) 20rem,#fff 0)}.d{padding:0 4rem 2.5rem}.grp:last-of-type .d:last-child{break-after:auto}
@@ -118,7 +124,7 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
  .ft{display:flex;justify-content:space-between;position:absolute;left:4rem;right:4rem;bottom:1.4rem;color:var(--mut);font-size:.875rem}.s .ft{left:2.5rem}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<div class="side"><div class="me"><img src="photo.jpg" alt="박진우 증명사진"><b>박진우</b><p>인프라 엔지니어</p></div><p class="lk"><a href="https://github.com/gksdn698">GitHub</a><a href="mailto:gksdn698@naver.com">이메일</a><a href="parkjinwoo-portfolio.pdf" download>PDF</a></p><nav id="menu" aria-label="목차"><a href="#intro">소개</a><a href="#projects">프로젝트</a><a href="#trouble">장애 해결</a><a href="#profile">이력</a><a href="#faq">질문</a></nav></div>
+<div class="side"><div class="me"><img src="photo.jpg" alt="박진우 증명사진"><b>박진우</b><p>인프라 엔지니어</p><div class="lk"><a href="https://github.com/gksdn698" target="_blank" rel="noopener">GitHub</a><a class="em" href="mailto:gksdn698@naver.com">이메일</a><a class="pdf" href="parkjinwoo-portfolio.pdf" download>PDF 저장</a></div></div><nav id="menu" aria-label="목차"><a href="#intro">소개</a><a href="#projects">프로젝트</a><a href="#trouble">장애 해결</a><a href="#profile">이력</a><a href="#faq">질문</a></nav><a class="pdf" href="parkjinwoo-portfolio.pdf" download>PDF 저장</a></div>
 <main>
 <section class="s cover" id="intro"><div class="c"><div class="pp"><img src="photo.jpg" alt=""><b>박진우</b><a href="mailto:gksdn698@naver.com">gksdn698@naver.com</a><a href="https://github.com/gksdn698">github.com/gksdn698</a></div><div class="b"><h1>네트워크에 강한<br> 신입 인프라 엔지니어 박진우입니다</h1><p class="intro">연결이 끊기면 어디까지 되는지부터 확인하고, 원인을 한 구간씩 좁혀 갑니다. 가상 회사 네트워크를 구축해 장애 세 건을 해결했고, 실제 인터넷 상태를 재는 모니터링으로 알림과 백업 복구까지 확인했습니다.</p></div></div><p class="ft"></p></section>
 <section class="s" id="toc"><div class="c"><h2>목차</h2><div class="b"><div class="two"><div><h3>본문</h3><ol class="toc"><li><a href="#projects"><span>네트워크 프로젝트</span><i></i></a></li><li><a href="#others"><span>다른 프로젝트</span><i></i></a></li><li><a href="#trouble"><span>장애 해결</span><i></i></a></li><li><a href="#growth"><span>부족했던 점</span><i></i></a></li><li><a href="#profile"><span>이력</span><i></i></a></li><li><a href="#skills"><span>기술과 협업 도구</span><i></i></a></li><li><a href="#ai"><span>AI 활용</span><i></i></a></li><li><a href="#faq"><span>자주 묻는 질문</span><i></i></a></li></ol></div><div class="more2"><h3>자세한 자료</h3><ol class="toc"><li><a href="#lab"><span>회사 네트워크 구축</span><i></i></a></li><li><a href="#monitor"><span>네트워크 모니터링</span><i></i></a></li><li><a href="#trouble1"><span>장애 1: IP를 고쳐도 통신이 안 됨</span><i></i></a></li><li><a href="#trouble2"><span>장애 2: PC 한 대만 안 됨</span><i></i></a></li><li><a href="#trouble3"><span>장애 3: 지사 전체가 안 됨</span><i></i></a></li><li><a href="#acl"><span>손님망 차단 규칙 보완</span><i></i></a></li><li><a href="#all"><span>부족했던 점과 해결한 과정</span><i></i></a></li><li><a href="#interview"><span>AI 면접 리허설</span><i></i></a></li><li><a href="#library"><span>도서관리 사이트</span><i></i></a></li><li><a href="#roles"><span>AI와 나눈 역할</span><i></i></a></li><li><a href="#career"><span>경력과 교육</span><i></i></a></li></ol></div></div></div></div><p class="ft"></p></section>
@@ -244,6 +250,7 @@ Extended IP access list GUEST-IN
 <h3 style="margin-top:1.75rem">Java와 Spring을 활용한 통합시스템 구축 개발자 양성과정</h3><p class="sub">2023.11 ~ 2024.06, 중앙직업전문학교</p><dl class="kv" style="margin-top:.8rem"><div><dt>프로그래밍</dt><dd>Java, 객체지향 프로그래밍</dd></div><div><dt>데이터</dt><dd>SQL과 데이터베이스</dd></div><div><dt>웹</dt><dd>웹사이트 개발, Spring 기반 개발</dd></div><div><dt>결과물</dt><dd>도서관리 사이트 (1인 개발, 2024.02 ~ 2024.06)</dd></div></dl></div>
 </div></div><p class="ft"></p></section></div></div>
 
+<dialog id="mail" aria-label="박진우에게 메일 쓰기"><div class="mt"><b>박진우에게 메일 쓰기</b><button id="mx" aria-label="닫기">×</button></div><p>받는 사람 <strong>gksdn698@naver.com</strong> <button id="mc">주소 복사</button></p><textarea id="mb" rows="6" aria-label="메일 내용" placeholder="내용을 적어 주세요"></textarea><div class="ma"><a id="mg" target="_blank" rel="noopener">Gmail로 쓰기</a><a id="ml">메일 앱으로 쓰기</a></div><small>누르면 주소와 내용이 채워진 메일 화면이 열립니다. 거기서 보내기를 누르면 됩니다. 다른 메일을 쓰시면 주소를 복사해 주세요.</small></dialog>
 <button id="ask" aria-controls="chat" aria-expanded="false">질문하기</button>
 <div id="chat" role="dialog" aria-label="박진우에게 질문하기" hidden><div class="top"><div><b>박진우에게 질문하기</b><br><small>준비된 답변을 보여 주고, 질문은 메일로 보냅니다</small></div><button id="close" aria-label="닫기">×</button></div><div id="log" aria-live="polite"></div><form id="form"><textarea id="q" rows="1" aria-label="질문" placeholder="궁금한 점을 적어 주세요"></textarea><button>보내기</button></form></div>
 
@@ -290,9 +297,15 @@ const chips=()=>acts(...QA.map(([q,a,to])=>el('button',{textContent:q,onclick:()
 const toggle=o=>{if($('chat').hidden==!o)return;$('chat').hidden=!o;$('ask').hidden=o;$('ask').setAttribute('aria-expanded',o);if(o){if(!log.children.length){say('안녕하세요, 박진우입니다. 아래에서 고르거나, 궁금한 점을 직접 적어 주세요. 적어 주신 질문은 제 메일로 보낼 수 있습니다.');chips()}$('q').focus()}else $('ask').focus()};
 $('ask').onclick=()=>toggle(true);$('close').onclick=()=>toggle(false);
 const send=()=>{const q=$('q').value.trim();if(!q)return;$('q').value='';say(q,1);
- say(`아래 버튼을 누르면 메일 앱에 질문이 채워집니다. 거기서 보내기를 누르면 저에게 도착하고, 보내신 주소로 답장드리겠습니다.\n\n메일 앱이 열리지 않으면 질문을 복사해 ${MAIL}으로 보내 주세요.`);
+ say(`아래 버튼을 누르면 메일 앱에 질문이 채워집니다. 거기서 보내기를 누르면 저에게 도착하고, 보내신 주소로 답장드리겠습니다.\n\n메일 앱이 없으면 Gmail로 보내거나, 질문을 복사해 ${MAIL}으로 보내 주세요.`);
  const c=el('button',{textContent:'질문 복사',onclick:async()=>{try{await navigator.clipboard.writeText(`받는 사람: ${MAIL}\n\n${q}`);c.textContent='복사됨'}catch{c.textContent='복사하지 못했습니다'}}});
- acts(el('a',{textContent:'메일로 보내기',href:`mailto:${MAIL}?subject=${encodeURIComponent('[포트폴리오 질문] 박진우 님께')}&body=${encodeURIComponent(q+'\n\n회사와 성함: ')}`}),c)};
+ acts(el('a',{textContent:'메일로 보내기',href:`mailto:${MAIL}?subject=${encodeURIComponent('[포트폴리오 질문] 박진우 님께')}&body=${encodeURIComponent(q+'\n\n회사와 성함: ')}`}),el('a',{textContent:'Gmail로 보내기',target:'_blank',rel:'noopener',href:gm('[포트폴리오 질문] 박진우 님께',q+'\n\n회사와 성함: ')}),c)};
+/* 메일 쓰기 창: 메일 앱이 없어도 Gmail이나 주소 복사로 보낼 수 있다 */
+const gm=(s,b)=>`https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+const fill=()=>{const s='[포트폴리오] 박진우 님께',b=$('mb').value;$('mg').href=gm(s,b);$('ml').href=`mailto:${MAIL}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replace(/\n/g,'\r\n'))}`};
+$('mb').oninput=fill;$('mx').onclick=()=>$('mail').close();$('mail').onclick=e=>{if(e.target==$('mail'))$('mail').close()};
+document.querySelector('.em').onclick=e=>{e.preventDefault();fill();$('mc').textContent='주소 복사';$('mail').showModal();$('mb').focus()};
+$('mc').onclick=async()=>{try{await navigator.clipboard.writeText(MAIL);$('mc').textContent='복사됨'}catch{$('mc').textContent='복사하지 못했습니다'}};
 $('form').onsubmit=e=>{e.preventDefault();send()};
 $('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
 }</script></body></html>
