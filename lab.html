@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ko" data-v="318f3db5"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>회사 네트워크 구축 | 박진우 인프라 엔지니어</title>
 <meta name="description" content="부서와 손님, 서버를 나누고 지사와 인터넷까지 연결한 가상 회사 네트워크">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=dbabd667"><script>try{if(localStorage.theme=="dark")document.documentElement.dataset.theme="dark"}catch{}</script></head><body>
+<link rel="stylesheet" href="site.css?v=3de04b2d"><script>try{if(localStorage.theme=="dark")document.documentElement.dataset.theme="dark"}catch{}</script></head><body>
 <header><div><a class="br" href="index.html"><span class="lo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg></span>박진우</a><nav aria-label="사이트 메뉴"><a href="index.html#intro">홈</a><a href="index.html#about">소개</a><a href="index.html#projects" aria-current=true>프로젝트</a><a href="index.html#trouble">장애 해결</a><a href="index.html#profile">경험</a><a href="index.html#contact">연락처</a></nav><button id="th" aria-label="다크 모드로 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><a class="pdf" href="parkjinwoo-portfolio.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>PDF 저장</a></div></header>
 <div class="pg"><div class="nw"><a class="bk" href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>프로젝트 목록</a>
 <details class="nv" open><summary>이 페이지의 목차</summary><div role="navigation" aria-label="이 페이지의 목차"><ol><li><a href="#overview">개요</a></li><li><a href="#goal">배경과 목표</a></li><li><a href="#role">맡은 일</a></li><li><a href="#arch">구성도</a></li><li><a href="#impl">구현</a><ol><li><a href="#vlan">VLAN</a></li><li><a href="#routing">VLAN 간 라우팅</a></li><li><a href="#dhcp">DHCP</a></li><li><a href="#nat">NAT</a></li><li><a href="#ospf">OSPF</a></li><li><a href="#guest">ACL</a></li></ol></li><li><a href="#trouble">트러블슈팅</a><ol><li><a href="#trouble1">ARP 정보</a></li><li><a href="#trouble2">VLAN 포트</a></li><li><a href="#trouble3">OSPF 네트워크</a></li><li><a href="#acl">ACL 빈틈</a></li></ol></li><li><a href="#retro">회고</a></li></ol></div></details></div>
@@ -31,7 +31,9 @@
 <div class="nx"><a href="library.html"><small>이전 프로젝트</small><b>도서관리 사이트</b></a><a href="monitor.html"><small>다음 프로젝트</small><b>네트워크 모니터링</b></a></div>
 </main></div>
 <dialog id="zm" aria-label="그림 크게 보기"><button>닫기</button><img alt=""></dialog>
-<script>{const t=document.getElementById('th'),d=document.documentElement,l=()=>t.setAttribute('aria-label',d.dataset.theme=='dark'?'라이트 모드로 바꾸기':'다크 모드로 바꾸기');l();
+<script>/* 저장된 옛 화면이면 새 화면으로 한 번 다시 연다 */
+if(location.protocol=='https:')fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.match(/data-v="(\w+)"/)?.[1];if(v&&v!=document.documentElement.dataset.v&&sessionStorage.v!=v){sessionStorage.v=v;location.reload()}}).catch(()=>{});
+{const t=document.getElementById('th'),d=document.documentElement,l=()=>t.setAttribute('aria-label',d.dataset.theme=='dark'?'라이트 모드로 바꾸기':'다크 모드로 바꾸기');l();
 t.onclick=()=>{const k=d.dataset.theme!='dark';if(k)d.dataset.theme='dark';else delete d.dataset.theme;try{localStorage.theme=k?'dark':'light'}catch{}l()};
 addEventListener('storage',e=>{if(e.key=='theme'){if(e.newValue=='dark')d.dataset.theme='dark';else delete d.dataset.theme;l()}})}
 {const L=[...document.querySelectorAll('.nv li a')],T=L.map(a=>document.getElementById(a.hash.slice(1))),nv=document.querySelector('.nv'),q=matchMedia('(max-width:900px)');
