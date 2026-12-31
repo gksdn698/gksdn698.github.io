@@ -132,3 +132,4 @@ figure img,.shot{width:100%;border:1px solid var(--line);border-radius:.3rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{header,.nv,.bk,.nx,.pg .act{display:none!important}.pg{display:block;padding:0}}
 .tw th,.tw td{overflow-wrap:break-word}@media screen{[data-theme=dark] .tg svg{filter:brightness(1.4)}}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.9rem;border:1px solid var(--line);background:#101826}@media print{#demo{display:none}}
